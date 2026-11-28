@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta de Posses e Escolas SEE-MG | ProfessorMG</title>
+  <meta name="description" content="Consulta pública informativa de posses, exercícios e escolas de lotação dos servidores nomeados no Concurso Público SEPLAG/SEE-MG. Pesquise por SRE, cidade, escola, disciplina ou candidato." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Cabeçalho fixo ProfessorMG -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="https://professormg.com.br" class="brand" aria-label="Ir para o portal ProfessorMG">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c0 2 3 3 6 3s6-1 6-3v-5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Professor<span class="brand-accent">MG</span></strong>
+          <small>Consulta Pública • Concurso SEE-MG</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Ecossistema ProfessorMG">
+        <a href="https://professormg.com.br" target="_blank" rel="noopener">Portal</a>
+        <a href="https://planos.professormg.com.br" target="_blank" rel="noopener">Planos de Curso</a>
+        <a href="https://aulas.professormg.com.br" target="_blank" rel="noopener">Planos de Aula</a>
+        <a href="https://calculadora.professormg.com.br" target="_blank" rel="noopener">Contador de Aulas</a>
+        <a href="https://documentos.professormg.com.br" target="_blank" rel="noopener">Documentos</a>
+        <a href="https://ded.professormg.com.br" target="_blank" rel="noopener" class="nav-cta">DED+</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Concurso Público SEPLAG/SEE-MG • Consulta Informativa
+        </div>
+        <h1>Onde cada servidor tomou posse na rede estadual de MG</h1>
+        <p class="hero-subtitle">
+          Pesquise por <strong>SRE</strong>, <strong>cidade</strong>, <strong>nome da escola</strong>, <strong>disciplina</strong> ou <strong>candidato</strong> para visualizar de forma rápida e organizada os registros de posse e exercício.
+        </p>
+
+        <!-- KPIs -->
+        <div class="kpi-grid" aria-label="Resumo dos dados carregados">
+          <div class="kpi-card">
+            <span class="kpi-label">Posses registradas</span>
+            <strong class="kpi-value" id="kpiTotal">—</strong>
+            <span class="kpi-meta" id="kpiAtualizado">Carregando base...</span>
+          </div>
+          <div class="kpi-card kpi-card--success">
+            <span class="kpi-label">Escolas localizadas</span>
+            <strong class="kpi-value" id="kpiLocalizados">—</strong>
+            <span class="kpi-meta" id="kpiPercentual">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Escolas / Unidades</span>
+            <strong class="kpi-value" id="kpiEscolas">—</strong>
+            <span class="kpi-meta">Unidades distintas com lotação</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">SREs / Lotes</span>
+            <strong class="kpi-value" id="kpiSres">—</strong>
+            <span class="kpi-meta" id="kpiFolha">Ref. folha: —</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel de Busca e Filtros -->
+    <section class="container search-section" aria-label="Filtros de pesquisa">
+      <div class="search-card">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Digite SRE, cidade, escola, disciplina ou nome do candidato (ex.: Campo Belo, Jarbas Gambogi, Matemática)..."
+            autocomplete="off"
+            aria-label="Pesquisar por SRE, cidade, escola, disciplina ou candidato"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Limpar texto da busca">&times;</button>
+        </div>
+
+        <div class="filters-grid">
+          <div class="filter-field">
+            <label for="sreFilter">SRE (Lote de Vaga)</label>
+            <select id="sreFilter">
+              <option value="">Todas as SREs</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="cidadeFilter">Cidade / Município</label>
+            <select id="cidadeFilter">
+              <option value="">Todas as cidades</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="areaFilter">Área / Disciplina</label>
+            <select id="areaFilter">
+              <option value="">Todas as áreas</option>
+            </select>
+          </div>
+
+          <div class="filter-field">
+            <label for="statusFilter">Situação</label>
+            <select id="statusFilter">
+              <option value="">Todas as situações</option>
+              <option value="LOCALIZADO">Escola localizada (Ativo)</option>
+              <option value="MULTIPLAS">Com múltiplas unidades na folha</option>
+              <option value="EXONERADO">Exonerado após posse</option>
+              <option value="AGUARDANDO_FOLHA">Aguardando entrada em folha</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="view-tabs" role="tablist" aria-label="Modo de visualização">
+            <button type="button" class="tab-btn active" data-view="servidores" role="tab" aria-selected="true">
+              Servidores
+            </button>
+            <button type="button" class="tab-btn" data-view="escolas" role="tab" aria-selected="false">
+              Por Escola
+            </button>
+            <button type="button" class="tab-btn" data-view="sres" role="tab" aria-selected="false">
+              Resumo por SRE
+            </button>
+          </div>
+
+          <div class="toolbar-actions">
+            <div class="sort-wrap">
+              <label for="sortSelect" class="sr-only">Ordenar resultados</label>
+              <select id="sortSelect">
+                <option value="nome_asc">Nome (A–Z)</option>
+                <option value="escola_asc">Escola (A–Z)</option>
+                <option value="sre_asc">SRE (A–Z)</option>
+                <option value="classif_asc">Classificação (1º...)</option>
+                <option value="exerc_desc">Exercício (mais recente)</option>
+                <option value="exerc_asc">Exercício (mais antigo)</option>
+              </select>
+            </div>
+            <button type="button" id="shareBtn" class="btn btn-outline" title="Copiar link direto com os filtros atuais">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+              </svg>
+              <span>Compartilhar</span>
+            </button>
+            <button type="button" id="exportBtn" class="btn btn-outline" title="Baixar os resultados filtrados em CSV">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Exportar CSV</span>
+            </button>
+            <button type="button" id="resetBtn" class="btn btn-ghost">Limpar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Barra de status dos resultados -->
+      <div class="results-meta">
+        <div id="resultSummary" class="result-summary">Carregando registros...</div>
+        <div class="page-size-wrap" id="pageSizeWrap">
+          <label for="pageSizeSelect">Mostrar</label>
+          <select id="pageSizeSelect">
+            <option value="25" selected>25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+          <span>por página</span>
+        </div>
+      </div>
+
+      <!-- Área de Resultados -->
+      <div id="resultsContainer" class="results-container" aria-live="polite">
+        <div class="loading-state">
+          <div class="spinner" aria-hidden="true"></div>
+          <p>Carregando base de dados pública...</p>
+        </div>
+      </div>
+
+      <!-- Paginação -->
+      <nav class="pagination hidden" id="paginationNav" aria-label="Paginação dos resultados">
+        <button type="button" id="prevPageBtn" class="btn btn-outline">Anterior</button>
+        <span id="pageIndicator" class="page-indicator">Página 1 de 1</span>
+        <button type="button" id="nextPageBtn" class="btn btn-outline">Próxima</button>
+      </nav>
+    </section>
+
+    <!-- Aviso Informativo e LGPD -->
+    <section class="container info-section">
+      <div class="notice-box">
+        <div class="notice-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+        </div>
+        <div>
+          <h2>Projeto independente, feito com responsabilidade</h2>
+          <p>
+            Esta consulta tem caráter <strong>estritamente informativo</strong> e não substitui publicações oficiais do Diário Oficial (Jornal Minas Gerais) nem sistemas institucionais da SEE-MG.
+            Os dados foram consolidados a partir de bases públicas do concurso SEPLAG/SEE-MG e do Portal de Dados Abertos de Minas Gerais (<code>dados.mg.gov.br</code>).
+            Em respeito à privacidade e à LGPD, <strong>nenhum dado sensível como CPF ou MASP é exibido ou armazenado neste site</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé institucional ProfessorMG -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <strong class="footer-logo">Professor<span class="brand-accent">MG</span></strong>
+        <p>Ferramentas práticas para a rotina docente da rede estadual de Minas Gerais.</p>
+      </div>
+      <div class="footer-links">
+        <h3>Ecossistema</h3>
+        <a href="https://professormg.com.br" target="_blank" rel="noopener">Portal ProfessorMG</a>
+        <a href="https://planos.professormg.com.br" target="_blank" rel="noopener">Planos de Curso</a>
+        <a href="https://aulas.professormg.com.br" target="_blank" rel="noopener">Gerador de Planos de Aula</a>
+        <a href="https://calculadora.professormg.com.br" target="_blank" rel="noopener">Contador de Aulas</a>
+        <a href="https://documentos.professormg.com.br" target="_blank" rel="noopener">Documentos Úteis</a>
+        <a href="https://ded.professormg.com.br" target="_blank" rel="noopener">DED+ Mobile</a>
+      </div>
+      <div class="footer-links">
+        <h3>Contato e Comunidade</h3>
+        <a href="https://instagram.com/oficialprofessormg" target="_blank" rel="noopener">Instagram @oficialprofessormg</a>
+        <a href="https://wa.me/5535935052147" target="_blank" rel="noopener">Suporte via WhatsApp</a>
+        <a href="https://dados.mg.gov.br/dataset/remuneracao-servidores-ativos" target="_blank" rel="noopener">Fonte: Dados Abertos MG</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 ProfessorMG • Ferramenta independente de apoio à comunidade escolar mineira.</span>
+      <span id="footerDataInfo"></span>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes do Servidor -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="modalKicker">Detalhes do registro</span>
+          <h3 id="modalTitle">Nome do Servidor</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Fechar janela">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
