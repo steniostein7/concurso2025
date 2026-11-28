@@ -4,12 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Consulta de Posses e Escolas SEE-MG | ProfessorMG</title>
-  <meta name="description" content="Consulta pública informativa de posses, exercícios e escolas de lotação dos servidores nomeados no Concurso Público SEPLAG/SEE-MG. Pesquise por SRE, cidade, escola, disciplina ou candidato." />
+  <meta name="description" content="Consulta pública não oficial e informativa de posses, exercícios e escolas de lotação dos servidores nomeados no Concurso Público SEPLAG/SEE-MG. Dados coletados de fontes oficiais, sujeitos a erros." />
   <meta name="theme-color" content="#2563eb" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <style>
+    .disclaimer-banner {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius-md);
+      color: #78350f;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .disclaimer-banner svg {
+      flex-shrink: 0;
+      color: var(--warning);
+      margin-top: 2px;
+    }
+    .disclaimer-banner strong {
+      color: #451a03;
+    }
+  </style>
 </head>
 <body>
   <!-- Cabeçalho fixo ProfessorMG -->
@@ -53,7 +77,7 @@
       <div class="container">
         <div class="hero-badge">
           <span class="pulse-dot" aria-hidden="true"></span>
-          Concurso Público SEPLAG/SEE-MG • Consulta Informativa
+          Concurso Público SEPLAG/SEE-MG • Consulta Não Oficial (Informativa)
         </div>
         <h1>Onde cada servidor tomou posse na rede estadual de MG</h1>
         <p class="hero-subtitle">
@@ -88,6 +112,18 @@
 
     <!-- Painel de Busca e Filtros -->
     <section class="container search-section" aria-label="Filtros de pesquisa">
+      <!-- Aviso de dados não oficiais -->
+      <div class="disclaimer-banner" role="note" aria-label="Aviso sobre a origem e precisão dos dados">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+        <div>
+          <strong>Aviso importante:</strong> Os dados exibidos nesta página <strong>não são oficiais</strong>. As informações foram coletadas e cruzadas automaticamente a partir de bases públicas oficiais apenas com intuito informativo, <strong>podendo haver erros, inconsistências ou desatualizações</strong>. Para confirmação oficial, consulte sempre o Diário Oficial (Jornal Minas Gerais) e os canais da SEE-MG.
+        </div>
+      </div>
+
       <div class="search-card">
         <div class="search-input-wrap">
           <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -224,10 +260,11 @@
           </svg>
         </div>
         <div>
-          <h2>Projeto independente, feito com responsabilidade</h2>
+          <h2>Dados não oficiais — Projeto independente e informativo</h2>
           <p>
-            Esta consulta tem caráter <strong>estritamente informativo</strong> e não substitui publicações oficiais do Diário Oficial (Jornal Minas Gerais) nem sistemas institucionais da SEE-MG.
-            Os dados foram consolidados a partir de bases públicas do concurso SEPLAG/SEE-MG e do Portal de Dados Abertos de Minas Gerais (<code>dados.mg.gov.br</code>).
+            Esta ferramenta é independente, <strong>não possui vínculo com a SEE-MG ou o Governo de Minas Gerais</strong> e tem caráter <strong>estritamente informativo</strong>.
+            Embora os registros tenham sido coletados de fontes públicas oficiais — bases do concurso SEPLAG/SEE-MG, Portal de Dados Abertos de Minas Gerais (<code>dados.mg.gov.br</code>) e Censo Escolar/INEP —, o cruzamento é automatizado e <strong>pode conter erros, omissões, vínculos divergentes ou informações desatualizadas</strong>.
+            Esta consulta não substitui publicações do Diário Oficial (Jornal Minas Gerais) nem os sistemas oficiais da SEE-MG.
             Em respeito à privacidade e à LGPD, <strong>nenhum dado sensível como CPF ou MASP é exibido ou armazenado neste site</strong>.
           </p>
         </div>
@@ -259,7 +296,7 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>&copy; 2026 ProfessorMG • Ferramenta independente de apoio à comunidade escolar mineira.</span>
+      <span>&copy; 2026 ProfessorMG • Consulta independente e não oficial (sujeita a erros).</span>
       <span id="footerDataInfo"></span>
     </div>
   </footer>
