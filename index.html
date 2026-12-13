@@ -15,6 +15,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <!-- Google AdSense: uma unidade manual, no fluxo da página (modelo de planos.professormg.com.br) -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2296966328109573"
+     crossorigin="anonymous"></script>
   <style>
     .disclaimer-banner {
       display: flex;
@@ -38,7 +41,15 @@
     .disclaimer-banner strong {
       color: #451a03;
     }
-  </style>
+  
+    /* Publicidade: uma unidade horizontal no fluxo, rotulada, sem sobrepor conteúdo */
+    .ads-container { position:relative; background:#fff; border:1px solid var(--border); border-radius:18px; padding:8px 12px 12px; margin:0 auto 22px; max-width:860px; text-align:center; overflow:hidden; display:flex; flex-direction:column; align-items:center; }
+    .ads-label { font-size:.65rem; color:#a0a0a0; text-transform:uppercase; letter-spacing:1px; margin-bottom:6px; display:block; width:100%; line-height:1; }
+    .ads-container ins.adsbygoogle { min-height:90px; }
+    /* Sem anúncio para exibir, o bloco recolhe em vez de deixar caixa vazia */
+    .ads-container:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display:none; }
+    @media print { .ads-container { display:none !important; } }
+</style>
 </head>
 <body>
 <!-- ProfessorMG Cursos: banner -->
@@ -129,6 +140,22 @@
         </div>
       </div>
     </section>
+
+    <div class="container">
+      <!-- Google AdSense: unidade única, após o hero, sem cobrir conteúdo -->
+      <div class="ads-container">
+          <span class="ads-label">Publicidade</span>
+          <ins class="adsbygoogle"
+               style="display:inline-block; width:100%; max-height:280px;"
+               data-ad-client="ca-pub-2296966328109573"
+               data-ad-slot="1490507802"
+               data-ad-format="horizontal"
+               data-full-width-responsive="false"></ins>
+          <script>
+               (adsbygoogle = window.adsbygoogle || []).push({});
+          </script>
+      </div>
+    </div>
 
     <!-- Painel de Busca e Filtros -->
     <section class="container search-section" aria-label="Filtros de pesquisa">
